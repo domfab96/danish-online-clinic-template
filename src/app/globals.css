@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS Custom Properties — design tokens consumed by Tailwind's semantic colors
+   and shadcn/ui components.
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background:   0 0% 98%;        /* #fafafa — off-white, never harsh white */
+    --foreground:   215 28% 17%;     /* slate-900 equivalent */
+
+    /* Card / popover surfaces */
+    --card:         0 0% 100%;
+    --card-foreground: 215 28% 17%;
+    --popover:      0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    /* Brand primary — Nordic blue */
+    --primary:      213 89% 35%;     /* nordic-700 #0053a2 */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary — sage green */
+    --secondary:    145 38% 38%;     /* sage-600 #2d6c4d */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted — for less prominent UI */
+    --muted:        214 32% 91%;     /* slate-200 */
+    --muted-foreground: 215 16% 47%; /* slate-500 */
+
+    /* Accent — light nordic tint */
+    --accent:       213 100% 97%;    /* nordic-50 */
+    --accent-foreground: 213 89% 35%;
+
+    /* Destructive — error/danger */
+    --destructive:  0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border / input / focus ring */
+    --border:       214 32% 91%;     /* slate-200 */
+    --input:        214 32% 91%;
+    --ring:         213 89% 35%;     /* nordic-700 — focus ring color */
+
+    /* Border radius base — used by Tailwind rounded-lg/md/sm aliases */
+    --radius: 0.625rem;              /* 10px */
+  }
+
+  /* ── Dark mode (optional — uncomment to enable) ───────────────────────── */
+  /* .dark {
+    --background:   215 28% 9%;
+    --foreground:   213 31% 91%;
+    --card:         215 28% 12%;
+    --card-foreground: 213 31% 91%;
+    --border:       215 28% 20%;
+    --input:        215 28% 20%;
+    --primary:      213 89% 55%;
+    --muted:        215 28% 16%;
+    --muted-foreground: 215 16% 60%;
+  } */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base resets & global element styles
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Smooth scrolling — respects prefers-reduced-motion */
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  }
+
+  /* Accessible focus ring — visible on keyboard, hidden on mouse */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Skip-to-content link (WCAG 2.1 criterion 2.4.1) */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4
+           focus:z-[9999] focus:rounded-lg focus:bg-primary focus:px-4
+           focus:py-2 focus:text-sm focus:font-medium focus:text-white
+           focus:shadow-soft-lg;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Reusable component classes (avoids repeating long Tailwind strings)
+───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-lg px-5 py-2.5 text-sm font-medium
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-nordic-700 text-white
+           hover:bg-nordic-800 active:scale-[0.98]
+           shadow-soft-sm hover:shadow-soft-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-sage-600 text-white
+           hover:bg-sage-700 active:scale-[0.98]
+           shadow-soft-sm hover:shadow-soft-md;
+  }
+
+  .btn-outline {
+    @apply btn border border-border bg-transparent text-foreground
+           hover:bg-muted active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-foreground
+           hover:bg-muted active:scale-[0.98];
+  }
+
+  .btn-lg {
+    @apply px-7 py-3.5 text-base;
+  }
+
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+  .card {
+    @apply rounded-xl border border-border bg-card
+           shadow-soft-sm transition-shadow duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-soft-md hover:-translate-y-0.5
+           transition-all duration-200 cursor-pointer;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full
+           px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-blue  { @apply badge bg-nordic-50 text-nordic-700 ring-1 ring-nordic-200; }
+  .badge-sage  { @apply badge bg-sage-50 text-sage-700 ring-1 ring-sage-200; }
+  .badge-amber { @apply badge bg-amber-50 text-amber-700 ring-1 ring-amber-200; }
+  .badge-red   { @apply badge bg-red-50 text-red-700 ring-1 ring-red-200; }
+  .badge-slate { @apply badge bg-slate-100 text-slate-600 ring-1 ring-slate-200; }
+
+  /* ── Form elements ────────────────────────────────────────────────────── */
+  .form-label {
+    @apply block text-sm font-medium text-slate-700 mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full rounded-lg border border-border bg-white
+           px-3.5 py-2.5 text-sm text-foreground
+           placeholder:text-muted-foreground
+           transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent
+           disabled:opacity-50 disabled:bg-muted;
+  }
+
+  /* ── Section layout helpers ───────────────────────────────────────────── */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-sm {
+    @apply py-10 md:py-16;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest
+           text-nordic-600 mb-2;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-slate-900
+           sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-base leading-relaxed text-slate-500
+           max-w-2xl;
+  }
+
+  /* ── Status dot (live indicator) ──────────────────────────────────────── */
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+  .status-dot-green  { @apply status-dot bg-emerald-500 animate-pulse-slow; }
+  .status-dot-amber  { @apply status-dot bg-amber-400 animate-pulse-slow; }
+  .status-dot-red    { @apply status-dot bg-red-500 animate-pulse-slow; }
+  .status-dot-slate  { @apply status-dot bg-slate-300; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility overrides
+───────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-r from-nordic-700 to-nordic-500;
+  }
+
+  /* Glass-morphism surface */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/60;
+  }
+
+  /* Subtle mesh / grid background pattern */
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(to right, rgb(226 232 240 / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(226 232 240 / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Nordic hero gradient */
+  .bg-hero-gradient {
+    background: linear-gradient(
+      145deg,
+      theme('colors.slate.900')  0%,
+      #0b2040                    45%,
+      theme('colors.sage.800')   100%
+    );
+  }
+
+  /* Hide scrollbar visually while keeping the element scrollable
+     (used on horizontally-scrolling filter-tab rows) */
+  .no-scrollbar {
+    -ms-overflow-style: none;   /* IE and Edge */
+    scrollbar-width: none;      /* Firefox */
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari, Opera */
+  }
+}

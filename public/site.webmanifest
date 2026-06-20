@@ -1,0 +1,22 @@
+{
+  "name": "SundhedDK — Danmarks moderne sundhedsplatform",
+  "short_name": "SundhedDK",
+  "description": "Book videokonsultationer, find kliniker og kiosker, og administrer din sundhed på ét sikkert sted.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#0053a2",
+  "lang": "da",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
